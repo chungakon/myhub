@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video2text"
+version = "0.1.0"
+description = "把本地视频/音频转成文字文案 —— CLI / GUI / Web 三种界面"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["video", "asr", "transcribe", "speech-to-text", "ffmpeg", "subtitle"]
+authors = [
+    {name = "video2text contributors"}
+]
+dependencies = [
+    "Flask>=3.0",
+]
+
+[project.optional-dependencies]
+gui = ["tkinterdnd2>=0.4.0; sys_platform == 'darwin' or sys_platform == 'win32'"]
+llm = ["httpx>=0.25", "pyyaml>=6.0"]
+all = [
+    "tkinterdnd2>=0.4.0; sys_platform == 'darwin' or sys_platform == 'win32'",
+    "httpx>=0.25",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+video2text = "cli:main"
+video2text-web = "web_app:main"
+video2text-gui = "gui:main"
+
+[tool.setuptools]
+py-modules = ["core", "cli", "gui", "web_app"]

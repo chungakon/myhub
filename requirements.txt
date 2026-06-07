@@ -1,0 +1,9 @@
+# Web (Flask)
+Flask>=3.0
+
+# GUI
+tkinterdnd2>=0.4.0; sys_platform == "darwin" or sys_platform == "win32"
+
+# LLM (only needed if you wire up a real LLM; the default uses matrix MCP)
+httpx>=0.25
+pyyaml>=6.0
